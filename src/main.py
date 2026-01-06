@@ -1,12 +1,13 @@
 from log_ingestion import LogIngestion
-
+from parser import LogParser
 
 def main():
     print("LogSentinel - Log Analysis Tool")
     print("=" * 50)
     
     ingestion = LogIngestion()
-    
+    parser = LogParser()
+
     log_files = [
         'sample_logs/web_server.log',
         'sample_logs/system.log'
@@ -19,19 +20,15 @@ def main():
         except FileNotFoundError:
             print(f"Warning: {log_file} not found")
     
-    logs = ingestion.get_logs()
+    raw_logs = ingestion.get_logs()
+    parsed_logs = parser.parse_logs(raw_logs)
     
-    if logs:
-        print(f"\nTotal logs ingested: {len(logs)}")
-        print("\nFirst 5 entries:")
-        for i, log in enumerate(logs[:5], 1):
-            if isinstance(log, dict) and 'raw_line' in log:
-                print(f"{i}. {log['raw_line']}")
-            else:
-                print(f"{i}. {log}")
-    else:
-        print("No logs loaded")
-
+    print(f"\nTotal logs ingested: {len(raw_logs)}")
+    print(f"Total logs parsed: {len(parsed_logs)}")
+    
+    print("\nFirst 3 parsed entries:")
+    for i, log in enumerate(parsed_logs[:3], 1):
+        print(f"{i}. Timestamp: {log.get('timestamp')}, IP: {log.get('ip_address')}, Event: {log.get('event_type')}")
 
 if __name__ == '__main__':
     main()
