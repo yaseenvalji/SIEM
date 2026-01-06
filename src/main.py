@@ -1,33 +1,34 @@
-import os
-
-
-def read_log_file(file_path):
-    if not os.path.exists(file_path):
-        print(f"Error: {file_path} not found")
-        return []
-    
-    logs = []
-    with open(file_path, 'r') as f:
-        for line in f:
-            line = line.strip()
-            if line:
-                logs.append(line)
-    
-    return logs
+from log_ingestion import LogIngestion
 
 
 def main():
     print("LogSentinel - Log Analysis Tool")
     print("=" * 50)
     
-    log_file = input("Enter log file path: ")
-    logs = read_log_file(log_file)
+    ingestion = LogIngestion()
+    
+    log_files = [
+        'sample_logs/web_server.log',
+        'sample_logs/system.log'
+    ]
+    
+    for log_file in log_files:
+        try:
+            count = ingestion.ingest_from_file(log_file)
+            print(f"Ingested {count} entries from {log_file}")
+        except FileNotFoundError:
+            print(f"Warning: {log_file} not found")
+    
+    logs = ingestion.get_logs()
     
     if logs:
-        print(f"\nLoaded {len(logs)} log entries")
+        print(f"\nTotal logs ingested: {len(logs)}")
         print("\nFirst 5 entries:")
         for i, log in enumerate(logs[:5], 1):
-            print(f"{i}. {log}")
+            if isinstance(log, dict) and 'raw_line' in log:
+                print(f"{i}. {log['raw_line']}")
+            else:
+                print(f"{i}. {log}")
     else:
         print("No logs loaded")
 
