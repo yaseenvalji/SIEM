@@ -1,5 +1,6 @@
 from log_ingestion import LogIngestion
 from parser import LogParser
+from detector import SuspiciousActivityDetector
 
 def main():
     print("LogSentinel - Log Analysis Tool")
@@ -22,7 +23,10 @@ def main():
     
     raw_logs = ingestion.get_logs()
     parsed_logs = parser.parse_logs(raw_logs)
-    
+    detector = SuspiciousActivityDetector()
+    anomalies = detector.detect_anomalies(parsed_logs)    
+
+    print(f"Total anomalies detected: {len(anomalies)}")
     print(f"\nTotal logs ingested: {len(raw_logs)}")
     print(f"Total logs parsed: {len(parsed_logs)}")
     
