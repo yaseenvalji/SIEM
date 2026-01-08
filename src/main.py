@@ -1,6 +1,7 @@
 from log_ingestion import LogIngestion
 from parser import LogParser
 from detector import SuspiciousActivityDetector
+from alerter import AlertGenerator
 
 def main():
     print("LogSentinel - Log Analysis Tool")
@@ -25,7 +26,12 @@ def main():
     parsed_logs = parser.parse_logs(raw_logs)
     detector = SuspiciousActivityDetector()
     anomalies = detector.detect_anomalies(parsed_logs)    
-
+    alerter = AlertGenerator()
+    alerter.print_summary(anomalies)
+    
+    if anomalies:
+        report_path = alerter.generate_summary(anomalies)
+        print(f"\nReport generated: {report_path}")
     print(f"Total anomalies detected: {len(anomalies)}")
     print(f"\nTotal logs ingested: {len(raw_logs)}")
     print(f"Total logs parsed: {len(parsed_logs)}")
