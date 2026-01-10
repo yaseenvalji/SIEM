@@ -2,3 +2,10 @@ Jan 25 10:15:32 server sshd[5234]: Authentication failed for user admin from 192
 Jan 25 10:16:45 server sudo[5235]: user1 : command not allowed ; TTY=pts/0 ; PWD=/home/user1 ; USER=root
 Jan 25 10:20:15 server kernel[2341]: Out of memory: Kill process 4567 (apache2)
 Jan 25 14:30:00 server cron[1234]: (root) CMD (backup.sh)
+Jan 25 22:45:30 server sshd[5236]: Accepted publickey for user2 from 192.168.1.104
+Jan 26 01:30:45 server sshd[5237]: Invalid user attempt from 10.0.0.50
+Jan 26 03:15:20 server kernel[2342]: RAID array degraded
+Jan 26 09:00:00 server sshd[5238]: Connection closed by authenticating user user3
+Jan 26 14:30:00 server httpd[3456]: GET /api/status - 192.168.1.107
+Jan 25 10:20:15 server kernel[2341]: Out of memory: Kill process 4567 (apache2)
+Jan 25 14:30:00 server cron[1234]: (root) CMD (backup.sh)
