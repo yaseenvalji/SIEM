@@ -1,6 +1,6 @@
 # LogSentinel
 
-A Python-based log analysis application for detecting suspicious activity in system and web server logs. Built for CySecure Solutions Ltd.
+A Python-based log analysis application for detecting suspicious activity in system and web server logs.
 
 ## Overview
 
